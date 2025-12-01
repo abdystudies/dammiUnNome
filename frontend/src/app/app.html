@@ -1,0 +1,18 @@
+<h2>vediamo questi dati</h2>
+<p *ngIf="profilo?.nome">Nome: {{ profilo.nome }}</p>
+<p *ngIf="profilo?.cognome">Cognome: {{ profilo.cognome }}</p>
+<p *ngIf="profilo?.eta">Età: {{ profilo.eta }}</p>
+
+<h3>Ricerca Pokémon</h3>
+<div>
+	<div>
+		<input #nameInput type="text" placeholder="Inserisci il nome del Pokémon" (keydown.enter)="searchPokemon(nameInput.value)" />
+		<button (click)="searchPokemon(nameInput.value)">Cerca</button>
+	</div>
+	<div *ngIf="searching">Ricerca in corso…</div>
+	<div *ngIf="foundPokemon; else notFound">
+	<pre>{{ foundPokemon | json }}</pre>
+</div>
+<ng-template #notFound>
+	<div>Nessun Pokémon trovato (demo 'Pikachu')</div>
+</ng-template>
